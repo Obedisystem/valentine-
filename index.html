@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Esther 💖</title>
+
+<style>
+body {
+margin: 0;
+height: 100vh;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+background: linear-gradient(135deg, #ff5f9e, #ffc371, #7afcff);
+font-family: Arial;
+text-align: center;
+}
+
+h1 {
+font-size: 34px;
+margin-bottom: 8px;
+}
+
+p {
+font-size: 18px;
+margin-bottom: 25px;
+}
+
+button {
+padding: 14px 28px;
+font-size: 16px;
+border: none;
+border-radius: 30px;
+cursor: pointer;
+background: white;
+}
+
+#yes {
+position: absolute;
+}
+
+#message {
+margin-top: 20px;
+font-size: 18px;
+}
+
+.heart {
+position: absolute;
+font-size: 18px;
+animation: float 4s linear infinite;
+}
+
+@keyframes float {
+0% { transform: translateY(0); opacity: 1; }
+100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+#watcher {
+position: fixed;
+bottom: 10px;
+right: 10px;
+font-size: 14px;
+opacity: 0.85;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+#watcher span {
+font-size: 20px;
+}
+
+.shake {
+animation: shake 0.3s;
+}
+
+@keyframes shake {
+0% { transform: translateX(0); }
+25% { transform: translateX(-5px); }
+50% { transform: translateX(5px); }
+75% { transform: translateX(-5px); }
+100% { transform: translateX(0); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Esther 💖</h1>
+<p>Be honest with me.</p>
+
+<button id="yes">YES 💕</button>
+
+<div id="message"></div>
+
+<div id="watcher">
+<span>🕶️</span>
+<small>ackss watching</small>
+</div>
+
+<script>
+let attempts = 0
+const yesBtn = document.getElementById("yes")
+const msg = document.getElementById("message")
+
+yesBtn.addEventListener("click", () => {
+attempts++
+yesBtn.classList.add("shake")
+setTimeout(() => yesBtn.classList.remove("shake"), 300)
+
+if (attempts < 3) {
+moveYes()
+spawnHeart()
+}
+else if (attempts === 3) {
+msg.innerHTML = "Almost there pookie 😊"
+spawnHeart()
+}
+else {
+finalScreen()
+}
+})
+
+function moveYes() {
+const x = Math.random() * (window.innerWidth - 120)
+const y = Math.random() * (window.innerHeight - 120)
+yesBtn.style.left = x + "px"
+yesBtn.style.top = y + "px"
+}
+
+function spawnHeart() {
+const heart = document.createElement("div")
+heart.className = "heart"
+heart.innerHTML = "💖"
+heart.style.left = Math.random() * window.innerWidth + "px"
+heart.style.bottom = "0px"
+document.body.appendChild(heart)
+setTimeout(() => heart.remove(), 4000)
+}
+
+function finalScreen() {
+document.body.innerHTML = `
+<h1>YAY 🎉</h1>
+<p>You caught it.</p>
+<p>Esther, Valentine is locked in 💖</p>
+<p>ackss approves 😎</p>
+`
+}
+</script>
+
+</body>
+</html>
